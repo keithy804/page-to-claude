@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #fff;
+      padding: 16px;
+    }
+
+    .header {
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #555;
+    }
+
+    .toggle {
+      display: flex;
+      border: 1px solid #d0d0d0;
+      border-radius: 7px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .toggle button {
+      flex: 1;
+      padding: 8px 0;
+      border: none;
+      background: none;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      color: #555;
+      transition: background 0.1s, color 0.1s;
+    }
+
+    .toggle button.active {
+      background: #1a1a1a;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .actions button {
+      flex: 1;
+      padding: 9px 0;
+      border: 1px solid #d0d0d0;
+      border-radius: 7px;
+      background: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      color: #1a1a1a;
+      transition: background 0.1s, border-color 0.1s;
+    }
+
+    .actions button:hover:not(:disabled) {
+      background: #f5f5f5;
+      border-color: #bbb;
+    }
+
+    .actions button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .status {
+      font-size: 12px;
+      color: transparent;
+      min-height: 16px;
+      text-align: center;
+      transition: color 0.15s;
+    }
+
+    .status.success { color: #2a7a2a; }
+    .status.error   { color: #b05000; }
+    .status.loading { color: #888; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Page to Claude</h1>
+  </div>
+
+  <div class="toggle">
+    <button id="btn-markdown" class="active">Markdown</button>
+    <button id="btn-html">HTML</button>
+  </div>
+
+  <div class="actions">
+    <button id="btn-copy">Copy</button>
+    <button id="btn-download">Download</button>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <script src="lib/turndown.js"></script>
+  <script src="platform.js"></script>
+  <script src="popup.js"></script>
+
+</body>
+</html>
